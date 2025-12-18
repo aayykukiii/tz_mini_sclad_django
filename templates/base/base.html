@@ -1,0 +1,51 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Mini Warehouse{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link rel="stylesheet" href="{% static 'css/winter.css' %}">
+</head>
+
+<body>
+
+<!-- Снег -->
+<div class="snow-layer"></div>
+
+<!-- Санта: ТОЛЬКО справа → налево -->
+<div id="santa"></div>
+
+<header class="winter-header">
+  <div class="container">
+    <nav class="nav-buttons">
+      <a class="btn" href="{% url 'products_list' %}">Товары</a>
+      <a class="btn" href="{% url 'sales_list' %}">Продажи</a>
+      <a class="btn" href="{% url 'profit_report' %}">Отчёт</a>
+      <a class="btn" href="{% url 'surprise' %}">Surprise</a>
+    </nav>
+    <hr>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+</main>
+
+
+<!-- GitHub -->
+<div class="winter-credits">
+  <a href="https://github.com/xam55" target="_blank">
+    <img src="{% static 'img/github.svg' %}"> xam55
+  </a>
+  <a href="https://github.com/aayykukiii" target="_blank">
+    <img src="{% static 'img/github.svg' %}"> aayykukiii
+  </a>
+</div>
+
+</body>
+</html>

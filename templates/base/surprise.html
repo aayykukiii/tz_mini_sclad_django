@@ -1,0 +1,14 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}Surprise{% endblock %}
+
+{% block content %}
+  <h2>сюрприз для Ибрагима, от победителей конечно жеее</h2>
+
+  <div style="text-align:center;">
+  {% load static %}
+  <img src="{% static 'img/ibr_photo.jpg' %}" alt="Surprise" style="max-width:100%; border-radius:12px;">
+
+  </div>
+{% endblock %}

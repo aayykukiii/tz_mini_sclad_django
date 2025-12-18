@@ -1,0 +1,39 @@
+{% extends "base/base.html" %}
+
+{% block content %}
+
+<h1>
+	{% if is_create %}
+		Добавить товар
+	{% else %}
+		Редактировать товар
+	{% endif %}
+</h1>
+
+{% if error %}
+	<div style="margin-bottom:15px; color:#ffb3b3; font-weight:600;">
+		⚠ {{ error }}
+	</div>
+{% endif %}
+
+<form method="post">
+	{% csrf_token %}
+
+	<label>Название:</label>
+	<input type="text" name="name" value="{{ product.name }}">
+
+	<label>Остаток:</label>
+	<input type="number" name="stock" value="{{ product.stock }}">
+
+	<label>Закупка:</label>
+	<input type="text" name="purchase_price" value="{{ product.purchase_price }}">
+
+	<label>Продажа:</label>
+	<input type="text" name="sale_price" value="{{ product.sale_price }}">
+
+	<button type="submit" class="btn">Сохранить</button>
+</form>
+
+<a href="{% url 'products_list' %}" class="btn">Назад</a>
+
+{% endblock %}

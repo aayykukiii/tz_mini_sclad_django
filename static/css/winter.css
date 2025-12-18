@@ -1,0 +1,146 @@
+/* ===== SNOW CANVAS ===== */
+#snow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none; /* не блокирует формы */
+}
+
+/* ===== HEADER ===== */
+.winter-header {
+  position: relative;
+  z-index: 5;
+}
+
+/* ===== SANTA ===== */
+#santa {
+  position: fixed;
+  top: 90px;
+  right: -420px;
+  width: 420px;
+  height: 120px;
+  background: url("../img/santa.png") no-repeat center / contain;
+  z-index: -1;
+  pointer-events: none;
+  animation: santa-run 8s linear infinite;
+}
+
+@keyframes santa-run {
+  0%   { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(-140vw); opacity: 1; }
+}
+/* ===== ACTIONS + TREE ===== */
+.actions {
+  position: relative;
+  padding-top: 56px;
+}
+
+.actions-tree {
+  position: absolute;
+  top: -38px;
+  right: 14px;
+
+  width: 90px;
+  height: 120px;
+
+  background: url("../img/tree_3d.png") no-repeat center / contain;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.45));
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ===== SNOW GROUND IMAGE ===== */
+.snow-ground {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 200px;
+  background: url("../img/snow_ground.png") repeat-x bottom center / contain;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* ===== GITHUB ===== */
+.winter-credits {
+  position: fixed;
+  left: 20px;
+  bottom: 210px;
+  z-index: 5;
+  display: flex;
+  gap: 14px;
+}
+
+
+/* ===== SAFE MULTI SNOW (БОЛЬШЕ + РАЗНЫЙ) ===== */
+.snow-layer,
+.snow-layer::before,
+.snow-layer::after {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  content: "";
+}
+
+/* Мелкий снег */
+.snow-layer {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 120px 80px, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 220px 140px, rgba(255,255,255,.7) 50%, transparent 51%);
+  background-size: 200px 260px;
+  animation: snow-small 22s linear infinite;
+}
+
+/* Средний снег */
+.snow-layer::before {
+  background-image:
+    radial-gradient(2px 2px at 40px 60px, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,.8) 50%, transparent 51%);
+  background-size: 260px 340px;
+  opacity: 0.8;
+  filter: blur(0.3px);
+  animation: snow-medium 30s linear infinite;
+}
+
+/* Крупный снег */
+.snow-layer::after {
+  background-image:
+    radial-gradient(3px 3px at 60px 90px, rgba(255,255,255,.85) 50%, transparent 51%),
+    radial-gradient(3px 3px at 200px 180px, rgba(255,255,255,.75) 50%, transparent 51%);
+  background-size: 360px 420px;
+  opacity: 0.6;
+  filter: blur(0.6px);
+  animation: snow-big 38s linear infinite;
+}
+
+@keyframes snow-small {
+  from { background-position: 0 -400px; }
+  to   { background-position: 0 600px; }
+}
+@keyframes snow-medium {
+  from { background-position: 0 -600px; }
+  to   { background-position: 0 700px; }
+}
+@keyframes snow-big {
+  from { background-position: 0 -800px; }
+  to   { background-position: 0 800px; }
+}
+
+/* значки гетхаба палвают */
+
+.winter-credits a {
+  animation: float-github 6s ease-in-out infinite;
+}
+
+.winter-credits a:nth-child(2) {
+  animation-delay: 2.5s;
+}
+
+@keyframes float-github {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
